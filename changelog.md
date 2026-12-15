@@ -1,5 +1,16 @@
 # Changelog
 
+## 4.2.4
+
+- Upgrade `kafka_protocol` from 4.3.4 to 4.3.10. This brings:
+  - Support for IPv6 broker addresses (4.3.7).
+  - SASL reauthentication fixes: concurrent in-flight requests are restored after
+    reauthentication, and the reauthentication delay follows the session lifetime
+    the broker reports (4.3.8).
+  - SSL option `{server_name_indication, none}` or `{server_name_indication, disable}`
+    is passed to `ssl` as `{server_name_indication, disable}`, so no SNI is sent.
+    With `disable`, `ssl` also skips the host name check of the broker certificate (4.3.10).
+
 ## 4.2.3
 
 - Fixed memory (alias) leak when require no acks.
